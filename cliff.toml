@@ -1,5 +1,7 @@
 # git-cliff configuration (https://git-cliff.org). The Release workflow uses it to compute the next version
 # from the commits since the last vX.Y.Z tag, and to write the GitHub release notes.
+# The compare link reads the repository from GITHUB_REPOSITORY, which Actions sets. For a local preview, run
+# GITHUB_REPOSITORY=samuelb/pebble-plugin-shopping-list-for-bring git-cliff --latest
 #
 # Commits should follow Conventional Commits: feat: bumps the minor version, fix: and everything else the patch
 # version, and a breaking change (feat!: or a BREAKING CHANGE: footer) the major version. Commits that don't
@@ -15,7 +17,7 @@ body = """
 {% endfor %}\
 {% endfor %}
 {% if previous.version %}\
-**Full Changelog**: https://github.com/samuelb/pebble-plugin-shopping-list-for-bring/compare/{{ previous.version }}...{{ version }}
+**Full Changelog**: https://github.com/{{ get_env(name="GITHUB_REPOSITORY", default="OWNER/REPO") }}/compare/{{ previous.version }}...{{ version }}
 {% endif %}\
 """
 trim = true
@@ -28,6 +30,7 @@ filter_commits = false
 tag_pattern = "v[0-9]+\\.[0-9]+\\.[0-9]+"
 sort_commits = "newest"
 commit_parsers = [
+  { message = "^Release v", skip = true },
   { message = "^Merge ", skip = true },
   { message = "^feat", group = "<!-- 0 -->Features" },
   { message = "^fix", group = "<!-- 1 -->Bug Fixes" },
