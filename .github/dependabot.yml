@@ -4,8 +4,9 @@
 #
 # Minor and patch bumps come as one grouped PR a week. Majors come separately, since they need a closer look.
 # Version updates wait a week after an action's release (`cooldown`), because a compromised release is usually
-# caught and pulled within days. Security updates (enabled in the repo settings) skip the cooldown and the
-# grouping.
+# caught and pulled within days. Security updates (enabled in the repo settings) skip the cooldown. Patch-level
+# fixes come as one grouped PR, minor and major fixes one PR each. This file decides that grouping: the repo's
+# "Grouped security updates" setting only affects ecosystems it doesn't list.
 #
 # The `ci` prefix makes the commits Conventional Commits, so git-cliff files them under Miscellaneous and they
 # never reach the store's release notes.
@@ -25,3 +26,6 @@ updates:
     groups:
       actions-minor-patch:
         update-types: ["minor", "patch"]
+      actions-security-patch:
+        applies-to: security-updates
+        update-types: ["patch"]
